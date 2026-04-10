@@ -6,10 +6,17 @@ import os
 import numpy as np
 import cv2 as cv
 
+try:
+    from PIL import Image, ImageSequence
+except ImportError:
+    Image = None
+    ImageSequence = None
+
 
 class ARSimulation(BaseVideoApp):
     # Constants
     WINDOW_TITLE: str = App.AR_SIMULATION_WINDOW_TITLE
+    VIDEO_PATH: str = App.VIDEO_PATH
 
     # etc.
     camera_data: dict
@@ -50,18 +57,29 @@ class ARSimulation(BaseVideoApp):
         file_ext = os.path.splitext(image_path)[1].lower()
 
         if file_ext == ".gif":
-            try:
-                frame_count = cv.imcount(image_path)
-            except cv.error:
-                frame_count = 0
+            if Image is not None and ImageSequence is not None:
+                try:
+                    with Image.open(image_path) as gif:
+                        for frame in ImageSequence.Iterator(gif):
+                            rgba = frame.convert("RGBA")
+                            bgra = cv.cvtColor(np.array(rgba), cv.COLOR_RGBA2BGRA)
+                            self.ar_images.append(bgra)
+                except Exception:
+                    self.ar_images = []
 
-            if frame_count > 1:
-                ok, images = cv.imreadmulti(image_path, 0, frame_count)
-                if ok and images:
-                    self.ar_images = [img for img in images if img is not None]
+            if not self.ar_images:
+                try:
+                    frame_count = cv.imcount(image_path)
+                except cv.error:
+                    frame_count = 0
+
+                if frame_count > 1:
+                    ok, images = cv.imreadmulti(image_path, 0, frame_count)
+                    if ok and images:
+                        self.ar_images = [img for img in images if img is not None]
 
         if not self.ar_images:
-            image = cv.imread(image_path)
+            image = cv.imread(image_path, cv.IMREAD_UNCHANGED)
             if image is not None:
                 self.ar_images = [image]
 
@@ -151,6 +169,33 @@ class ARSimulation(BaseVideoApp):
         )
 
         H = cv.getPerspectiveTransform(src_pts, dst_pts)
+
+        # Preserve transparent areas when source has alpha channel (e.g. PNG/GIF RGBA).
+        if image.ndim == 3 and image.shape[2] == 4:
+            src_bgr = image[:, :, :3]
+            src_alpha = image[:, :, 3]
+
+            # Premultiply RGB by alpha first to avoid dark fringe artifacts on edges.
+            alpha_src = (src_alpha.astype(np.float32) / 255.0)[:, :, None]
+            src_premult = (src_bgr.astype(np.float32) * alpha_src).astype(np.float32)
+
+            warped_premult = cv.warpPerspective(
+                src_premult,
+                H,
+                (frame.shape[1], frame.shape[0]),
+                flags=cv.INTER_LINEAR,
+            )
+            warped_alpha = cv.warpPerspective(
+                src_alpha,
+                H,
+                (frame.shape[1], frame.shape[0]),
+                flags=cv.INTER_LINEAR,
+            )
+
+            alpha = (warped_alpha.astype(np.float32) / 255.0)[:, :, None]
+            blended = warped_premult + frame.astype(np.float32) * (1.0 - alpha)
+            return blended.astype(np.uint8)
+
         warped = cv.warpPerspective(image, H, (frame.shape[1], frame.shape[0]))
 
         mask = np.zeros((frame.shape[0], frame.shape[1]), dtype=np.uint8)
