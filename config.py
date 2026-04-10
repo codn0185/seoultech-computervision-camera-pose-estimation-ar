@@ -40,3 +40,11 @@ class Keycode:
     a: int = 97
     R: int = 82
     r: int = 114
+
+
+class AR:
+    POSITION_RATIO_MIN: float = 0.0
+    POSITION_RATIO_MAX: float = 1.0
+
+    SCALE_RATIO_MIN: float = 0.1
+    SCALE_RATIO_MAX: float = 5.0
