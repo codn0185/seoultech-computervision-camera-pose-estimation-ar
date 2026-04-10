@@ -1,5 +1,5 @@
-from config import App, ChessBoard, Keycode
-from utils import Json
+from config import App, Keycode, ChessBoard
+from utils import JsonUtils
 from core.base_video_app import BaseVideoApp
 
 import numpy as np
@@ -14,7 +14,7 @@ class CameraCalibration(BaseVideoApp):
 
     # etc.
     image_list: list[np.ndarray] = []  # 카메라 캘리브레이션 연산에 사용할 이미지 리스트
-    camera_calibration_data: dict = {}  # 카메라 캘리브레이션 연산 결과
+    camera_data: dict = {}  # 카메라 캘리브레이션 연산 결과
 
     # 키 입력 처리
     def handle_key_input(self, keycode: int):
@@ -98,12 +98,23 @@ class CameraCalibration(BaseVideoApp):
             obj_points, img_points, gray.shape[::-1], None, None
         )
 
-        self.camera_calibration_data = {
+        # Camera Pose 구하기
+        rvec, tvec = None, None
+        for i in range(len(img_points)):
+            success, rvec, tvec = cv.solvePnP(obj_points[i], img_points[i], mtx, dist)
+            if success:
+                break
+        else:
+            print("Failed to estimate camera pose with solvePnP.")
+            return False
+
+        # 데이터 저장
+        self.camera_data = {
             "rmse": rmse,  # Reprojection Error - RMSE
             "mtx": mtx,  # Camera Matrix (intrinsic) - K
             "dist": dist,  # Distortion Coefficients - d
-            "rvecs": rvecs,  # Rotation Vectors (per image)
-            "tvecs": tvecs,  # Translation Vectors (per image)
+            "rvec": rvec,  # Rotation Vector - R
+            "tvec": tvec,  # Translation Vector - t
         }
 
         # .json 파일로 저장
@@ -115,16 +126,16 @@ class CameraCalibration(BaseVideoApp):
     # 카메라 캘리브레이션 데이터 출력
     def print_camera_calibration_data(self):
         print("===== Calibration Data =====")
-        for key, value in self.camera_calibration_data.items():
+        for key, value in self.camera_data.items():
             print(f"- {key:<8}:")
             print(f"{value}")
         print("============================")
 
     # 카메라 캘리브레이션 데이터를 json 파일로 저장
     def save_camera_calibration_data_to_json(self):
-        Json.save(
-            self.camera_calibration_data,
-            f"{App.DATA_DIRECTORY}/{App.CAMERA_CALIBRATION_DATA_FILENAME}",
+        JsonUtils.save(
+            self.camera_data,
+            f"{App.DATA_DIRECTORY}/{App.CAMERA_DATA_FILENAME}",
         )
 
 
