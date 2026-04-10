@@ -55,6 +55,9 @@ class OSUtils:
     def select_file(title: str, initialdir: str, filetypes) -> str | None:
         root = tk.Tk()
         root.withdraw()
+        root.attributes("-topmost", True)
+        root.lift()
+        root.update()
 
         file_path = filedialog.askopenfilename(
             title=title,
