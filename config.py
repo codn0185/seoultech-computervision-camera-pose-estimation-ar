@@ -35,10 +35,19 @@ class Keycode:
     ESC: int = 27
     SPACE: int = 32
     ENTER: int = 13
+
     A: int = 65
     a: int = 97
     R: int = 82
     r: int = 114
+
+    LEFT_BRACKET: int = 91  # [
+    RIGHT_BRACKET: int = 93  # ]
+
+    LEFT_ARROW: int = 2424832
+    UP_ARROW: int = 2490368
+    RIGHT_ARROW: int = 2555904
+    DOWN_ARROW: int = 2621440
 
 
 class ChessBoard:
