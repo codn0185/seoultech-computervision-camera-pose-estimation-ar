@@ -213,7 +213,7 @@ class BaseVideoApp:
 
     # 키 대기 및 처리
     def wait_and_handle_key(self):
-        keycode = cv.waitKey(self.video_msec)
+        keycode = cv.waitKeyEx(self.video_msec)
         self.handle_key_input(keycode)
 
     # 비디오 재시작
