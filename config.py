@@ -15,6 +15,10 @@ class App:
         ROOT_DIRECTORY, DATA_DIRECTORY, CAMERA_CALIBRATION_DATA_FILENAME
     )
 
+    AR_DIRECTORY: str = "ar"
+    AR_IMAGE_FILENAME: str = "ar-image.png"
+    AR_IMAGE_PATH = os.path.join(ROOT_DIRECTORY, AR_DIRECTORY, AR_IMAGE_FILENAME)
+
     # GUI Config
     CAMERA_CALIBRATION_WINDOW_TITLE: str = "Camera Calibration"
     AR_SIMULATION_WINDOW_TITLE: str = "AR Simulation"
