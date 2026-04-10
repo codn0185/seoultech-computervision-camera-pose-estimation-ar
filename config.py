@@ -10,9 +10,9 @@ class App:
     VIDEO_PATH: str = os.path.join(ROOT_DIRECTORY, VIDEO_DIRECTORY, VIDEO_FILENAME)
 
     DATA_DIRECTORY: str = "data"
-    CAMERA_CALIBRATION_DATA_FILENAME = "camera_calibration_data"
-    CAMERA_CALIBRATION_DATA_PATH = os.path.join(
-        ROOT_DIRECTORY, DATA_DIRECTORY, CAMERA_CALIBRATION_DATA_FILENAME
+    CAMERA_DATA_FILENAME = "camera_calibration_data"
+    CAMERA_DATA_PATH = os.path.join(
+        ROOT_DIRECTORY, DATA_DIRECTORY, CAMERA_DATA_FILENAME
     )
 
     AR_DIRECTORY: str = "ar"
@@ -31,11 +31,6 @@ class App:
     SCALING_SLIDER_WINDOW_SIZE: tuple[int, int]
 
 
-class ChessBoard:
-    PATTERN: tuple[int, int] = (10, 7)  # Vertices Pattern (w, h)
-    CELL_SIZE: int = 25  # Cell Size (mm)
-
-
 class Keycode:
     ESC: int = 27
     SPACE: int = 32
@@ -44,6 +39,11 @@ class Keycode:
     a: int = 97
     R: int = 82
     r: int = 114
+
+
+class ChessBoard:
+    PATTERN: tuple[int, int] = (10, 7)  # Vertices Pattern (w, h)
+    CELL_SIZE: int = 25  # Cell Size (mm)
 
 
 class AR:
