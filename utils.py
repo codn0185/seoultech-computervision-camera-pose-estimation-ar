@@ -1,3 +1,6 @@
+from config import App
+
+
 import os
 import json
 import numpy as np
@@ -45,3 +48,41 @@ class JsonUtils:
 
         with open(file_path, "r", encoding="utf-8") as f:
             return json.load(f)
+
+
+class OSUtils:
+    @staticmethod
+    def select_file(title: str, initialdir: str, filetypes) -> str | None:
+        root = tk.Tk()
+        root.withdraw()
+
+        file_path = filedialog.askopenfilename(
+            title=title,
+            initialdir=initialdir if initialdir else App.ROOT_DIRECTORY,
+            filetypes=filetypes,
+        )
+
+        root.destroy()
+        return file_path or None
+
+    @staticmethod
+    def select_video_file(initialdir: str | None = None) -> str | None:
+        return OSUtils.select_file(
+            "비디오 파일 선택",
+            initialdir,
+            [
+                ("Video files", "*.mp4 *.avi *.mov *.mkv"),
+                ("All files", "*.*"),
+            ],
+        )
+
+    @staticmethod
+    def select_image_file(initialdir: str | None = None) -> str | None:
+        return OSUtils.select_file(
+            "이미지 파일 선택",
+            initialdir,
+            [
+                ("Image files", "*.png *.jpg *.jpeg *.bmp *.gif *.webp"),
+                ("All files", "*.*"),
+            ],
+        )
