@@ -180,6 +180,7 @@ class BaseVideoApp:
 
     # 프로그램 실행
     def run(self):
+        self.set_to_first_frame()
         self.state_machine.to_playing()
 
         while not self.state_machine.is_exit():
@@ -222,5 +223,4 @@ class BaseVideoApp:
 
     # 프로그램 종료
     def exit_program(self):
-        self.video_capture.release()
         cv.destroyAllWindows()
