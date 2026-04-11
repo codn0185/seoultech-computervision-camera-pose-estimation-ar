@@ -137,25 +137,3 @@ class CameraCalibration(BaseVideoApp):
             self.camera_data,
             f"{App.DATA_DIRECTORY}/{App.CAMERA_DATA_FILENAME}",
         )
-
-
-""" 
-IDLE (프로그램 시작 / 비디오 종료)
-    프로그램 시작 시 자동으로 PLAYING 상태 전환
-    SPACE 키 입력 시 재생
-
-PLAYING (비디오 재생)
-    SPACE 키 입력 시 PAUSED 상태 전환
-    비디오 재생 종료 시 IDLE 상태 전환
-    
-PAUSED (비디오 정지)
-    SPACE 키 입력 시 PLAYING 상태 전환
-    
-EXIT (프로그램 종료)
-    아무 상태에서 ESC 키 입력 시 EXIT 상태 전환
-"""
-
-
-""" 
-TODO: 임시 동영상 설정 후 작동 테스트
-"""
