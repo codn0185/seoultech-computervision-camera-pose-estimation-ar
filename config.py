@@ -6,8 +6,14 @@ class App:
     ROOT_DIRECTORY: str = os.path.dirname(os.path.abspath(__file__))
 
     VIDEO_DIRECTORY: str = "video"
-    VIDEO_FILENAME: str = "Checkerboard-A4-25mm-10x7.mp4"
-    VIDEO_PATH: str = os.path.join(ROOT_DIRECTORY, VIDEO_DIRECTORY, VIDEO_FILENAME)
+    CALIBRATION_VIDEO_FILENAME: str = "Checkerboard-A4-25mm-10x7.mp4"
+    CALIBRATION_VIDEO_PATH: str = os.path.join(
+        ROOT_DIRECTORY, VIDEO_DIRECTORY, CALIBRATION_VIDEO_FILENAME
+    )
+    AR_VIDEO_FILENAME: str = "AR-Video.mp4"
+    AR_VIDEO_PATH: str = os.path.join(
+        ROOT_DIRECTORY, VIDEO_DIRECTORY, AR_VIDEO_FILENAME
+    )
 
     DATA_DIRECTORY: str = "data"
     CAMERA_DATA_FILENAME = "camera_calibration_data"

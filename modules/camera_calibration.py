@@ -10,7 +10,7 @@ import cv2 as cv
 class CameraCalibration(BaseVideoApp):
     # Constant
     WINDOW_TITLE: str = App.CAMERA_CALIBRATION_WINDOW_TITLE
-    VIDEO_PATH: str = App.VIDEO_PATH
+    VIDEO_PATH: str = App.CALIBRATION_VIDEO_PATH
 
     # etc.
     image_list: list[np.ndarray] = []  # 카메라 캘리브레이션 연산에 사용할 이미지 리스트

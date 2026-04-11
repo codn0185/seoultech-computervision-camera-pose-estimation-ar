@@ -16,7 +16,7 @@ except ImportError:
 class ARSimulation(BaseVideoApp):
     # Constants
     WINDOW_TITLE: str = App.AR_SIMULATION_WINDOW_TITLE
-    VIDEO_PATH: str = App.VIDEO_PATH
+    VIDEO_PATH: str = App.AR_VIDEO_PATH
 
     # etc.
     camera_data: dict
