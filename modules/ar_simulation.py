@@ -296,6 +296,7 @@ class ARSimulation(BaseVideoApp):
                         AR.POSITION_RATIO_MAX,
                     )
                 )
+                self.show_frame()
             case Keycode.RIGHT_ARROW:
                 self.ar_pos_w_ratio = float(
                     np.clip(
@@ -304,6 +305,7 @@ class ARSimulation(BaseVideoApp):
                         AR.POSITION_RATIO_MAX,
                     )
                 )
+                self.show_frame()
             case Keycode.UP_ARROW:
                 self.ar_pos_h_ratio = float(
                     np.clip(
@@ -312,6 +314,7 @@ class ARSimulation(BaseVideoApp):
                         AR.POSITION_RATIO_MAX,
                     )
                 )
+                self.show_frame()
             case Keycode.DOWN_ARROW:
                 self.ar_pos_h_ratio = float(
                     np.clip(
@@ -320,6 +323,7 @@ class ARSimulation(BaseVideoApp):
                         AR.POSITION_RATIO_MAX,
                     )
                 )
+                self.show_frame()
 
             # 키 입력으로 ar 사이즈 조절
             case Keycode.LEFT_BRACKET:
@@ -330,6 +334,7 @@ class ARSimulation(BaseVideoApp):
                         AR.SCALE_RATIO_MAX,
                     )
                 )
+                self.show_frame()
             case Keycode.RIGHT_BRACKET:
                 self.ar_scale_ratio = float(
                     np.clip(
@@ -338,3 +343,4 @@ class ARSimulation(BaseVideoApp):
                         AR.SCALE_RATIO_MAX,
                     )
                 )
+                self.show_frame()
