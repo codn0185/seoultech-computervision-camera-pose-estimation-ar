@@ -18,20 +18,13 @@ class ARSimulation(BaseVideoApp):
     WINDOW_TITLE: str = App.AR_SIMULATION_WINDOW_TITLE
     VIDEO_PATH: str = App.AR_VIDEO_PATH
 
-    # etc.
+    # 카메라 캘리브레이션 및 카메라 포즈 데이터
     camera_data: dict
 
+    # AR
     ar_images: list[np.ndarray] = []
     ar_image_index: int = -1
-    """ 
-    체스보드의 이미지의 좌상단을 (0, 0), 우하단을 (h,w)라 할 때
-    비율을 사용하여 AR을 구현할 위치 지정 (h_ratio, w_ratio) [0, 1]
-        체스보드 위의 AR 물체 위치: (h * h_ratio, w * w_ratio)
 
-    AR 물체의 크기 비율 (scale_ratio): [0.1, 5]
-    default scale: 1
-    원본 이미지에 scale을 곱한 크기 구현
-    """
     ar_pos_h_ratio: float = 0.5  # [0, 1]
     ar_pos_w_ratio: float = 0.5  # [0, 1]
     ar_scale_ratio: float = 1  # [0.1, 5]
