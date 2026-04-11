@@ -257,7 +257,7 @@ class ARSimulation(BaseVideoApp):
         return True
 
     # 프레임 가공
-    def process_last_frame(self):
+    def process_frame(self):
         if self.last_frame is None:
             return None
 
@@ -287,7 +287,13 @@ class ARSimulation(BaseVideoApp):
                     self.state_machine.to_paused()
             # 화면에 AR 구현 on/off
             case Keycode.ENTER:
-                self.enable_ar = not self.enable_ar
+                if self.enable_ar:
+                    self.enable_ar = False
+                    self.disable_process()
+                else:
+                    self.enable_ar = True
+                    self.enable_process()
+                self.show_frame()
             # 키 입력으로 ar 위치 이동
             case Keycode.LEFT_ARROW:
                 self.ar_pos_w_ratio = float(
