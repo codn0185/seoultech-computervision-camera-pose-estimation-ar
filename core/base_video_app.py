@@ -49,7 +49,7 @@ class PlayingState(State):
 
     def run(self):
         self.controller.read_next_frame()
-        self.controller.show_last_frame()
+        self.controller.show_frame()
         self.controller.wait_and_handle_key()
 
     def exit(self):
@@ -62,7 +62,7 @@ class PausedState(State):
         super().enter()
 
     def run(self):
-        self.controller.show_last_frame()
+        self.controller.show_cached_frame()
         self.controller.wait_and_handle_key()
 
     def exit(self):
@@ -155,6 +155,9 @@ class BaseVideoApp:
 
     # Frame
     last_frame: np.ndarray = None
+    cached_frame: np.ndarray = None
+
+    process_enabled: bool = False
 
     # FSM
     state_machine: FiniteStateMachine
@@ -198,20 +201,36 @@ class BaseVideoApp:
         valid, frame = self.video_capture.read()
 
         if not valid:
-            # self.state_machine.to_exit()
             self.state_machine.to_idle()
             return
 
         self.last_frame = frame
 
     # 프레임 가공
-    def process_last_frame(self):
+    def process_frame(self):
         return self.last_frame
 
-    # 마지막 프레임 출력
-    def show_last_frame(self):
+    # 프레임 출력
+    def show_frame(self):
         if self.last_frame is not None:
-            cv.imshow(self.WINDOW_TITLE, self.process_last_frame())
+            if self.process_enabled:
+                self.cached_frame = self.process_frame()
+            else:
+                self.cached_frame = self.last_frame
+        self.show_cached_frame()
+
+    # 캐시된 프레임 출력
+    def show_cached_frame(self):
+        if self.cached_frame is not None:
+            cv.imshow(self.WINDOW_TITLE, self.cached_frame)
+
+    # 프로세스 활성화
+    def enable_process(self):
+        self.process_enabled = True
+
+    # 프로세스 비활성화
+    def disable_process(self):
+        self.process_enabled = False
 
     # 키 대기 및 처리
     def wait_and_handle_key(self):
