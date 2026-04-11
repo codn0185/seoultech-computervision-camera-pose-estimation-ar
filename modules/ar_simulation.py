@@ -22,7 +22,7 @@ class ARSimulation(BaseVideoApp):
     camera_data: dict
 
     ar_images: list[np.ndarray] = []
-    ar_image_index: int = 0
+    ar_image_index: int = -1
     """ 
     체스보드의 이미지의 좌상단을 (0, 0), 우하단을 (h,w)라 할 때
     비율을 사용하여 AR을 구현할 위치 지정 (h_ratio, w_ratio) [0, 1]
@@ -49,7 +49,7 @@ class ARSimulation(BaseVideoApp):
     def _load_ar_image(self):
         image_path = OSUtils.select_image_file(App.AR_DIRECTORY)
         self.ar_images = []
-        self.ar_image_index = 0
+        self.ar_image_index = -1
 
         if not image_path:
             return
@@ -264,10 +264,10 @@ class ARSimulation(BaseVideoApp):
         self._update_camera_pose()
 
         if self.enable_ar and self.ar_images:
-            current_image = self.ar_images[self.ar_image_index]
-            projected_frame = self._project_image(current_image)
             if self.state_machine.is_playing():
                 self.ar_image_index = (self.ar_image_index + 1) % len(self.ar_images)
+            current_image = self.ar_images[self.ar_image_index]
+            projected_frame = self._project_image(current_image)
             return projected_frame
 
         return self.last_frame
