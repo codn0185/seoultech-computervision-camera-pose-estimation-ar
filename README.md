@@ -115,5 +115,25 @@
 
 ### AR 구현
 
-AR 구현 결과 이미지는 추후 추가 예정.
+#### 기본 이미지
+
+![AR Default 1](docs/ar-default-1.png)
+![AR Default 2](docs/ar-default-2.png)
+![AR Default 3](docs/ar-default-3.png)
+![AR Default 4](docs/ar-default-4.png)
+
+#### 위치 조정 이미지
+
+![AR Position 1](docs/ar-pos-1.png)
+![AR Position 2](docs/ar-pos-2.png)
+
+#### 크기 조절 이미지
+
+![AR Scale 1](docs/ar-scale-1.png)
+![AR Scale 2](docs/ar-scale-2.png)
+![AR Scale 3](docs/ar-scale-3.png)
+
+
+
+
 
