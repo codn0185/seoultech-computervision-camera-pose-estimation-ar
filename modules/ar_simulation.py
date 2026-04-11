@@ -266,7 +266,8 @@ class ARSimulation(BaseVideoApp):
         if self.enable_ar and self.ar_images:
             current_image = self.ar_images[self.ar_image_index]
             projected_frame = self._project_image(current_image)
-            self.ar_image_index = (self.ar_image_index + 1) % len(self.ar_images)
+            if self.state_machine.is_playing():
+                self.ar_image_index = (self.ar_image_index + 1) % len(self.ar_images)
             return projected_frame
 
         return self.last_frame
